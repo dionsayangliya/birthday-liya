@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+
+<title>Happy Birthday Liya 🩵</title>
+
+<style>
+
+body{
+margin:0;
+font-family:Segoe UI;
+background:#dff5ff;
+display:flex;
+justify-content:center;
+align-items:center;
+min-height:100vh;
+}
+
+.container{
+background:white;
+padding:20px;
+border-radius:20px;
+width:95%;
+max-width:700px;
+text-align:center;
+box-shadow:0 10px 30px rgba(0,0,0,.15);
+}
+
+h1{
+color:#4da6ff;
+}
+
+.palette{
+display:flex;
+justify-content:center;
+gap:10px;
+margin:20px;
+}
+
+.color{
+width:50px;
+height:50px;
+border-radius:50%;
+cursor:pointer;
+border:3px solid white;
+}
+
+.selected{
+outline:4px solid black;
+}
+
+svg{
+width:100%;
+max-width:500px;
+}
+
+.part{
+fill:#ececec;
+stroke:#666;
+stroke-width:2;
+cursor:pointer;
+}
+
+.progress{
+height:20px;
+background:#ddd;
+border-radius:20px;
+overflow:hidden;
+margin-top:20px;
+}
+
+.bar{
+height:100%;
+width:0%;
+background:#4da6ff;
+transition:.3s;
+}
+
+#ending{
+display:none;
+}
+
+#ending img{
+width:100%;
+border-radius:20px;
+margin-top:15px;
+}
+
+.message{
+line-height:1.8;
+padding:20px;
+}
+
+</style>
+</head>
+
+<body>
+
+<audio autoplay loop>
+<source src="paint-by-number.mp3">
+</audio>
+
+<div class="container">
+
+<div id="game">
+
+<h1>🧸 Paint By Number For Liya 🩵</h1>
+
+<p>
+Pilih warna lalu klik bagian yang nomornya sesuai.
+</p>
+
+<div class="palette">
+
+<div class="color selected"
+style="background:#9ed8ff"
+onclick="chooseColor(1,this)">
+</div>
+
+<div class="color"
+style="background:#5daeff"
+onclick="chooseColor(2,this)">
+</div>
+
+<div class="color"
+style="background:#ffffff;border:1px solid #ccc"
+onclick="chooseColor(3,this)">
+</div>
+
+<div class="color"
+style="background:#f1e2c8"
+onclick="chooseColor(4,this)">
+</div>
+
+</div>
+
+<svg viewBox="0 0 400 450">
+
+<circle class="part" cx="200" cy="90" r="60"
+data-num="1"/>
+
+<circle class="part" cx="130" cy="60" r="25"
+data-num="2"/>
+
+<circle class="part" cx="270" cy="60" r="25"
+data-num="2"/>
+
+<ellipse class="part" cx="200" cy="250"
+rx="90" ry="110"
+data-num="4"/>
+
+<circle class="part" cx="160" cy="90" r="10"
+data-num="3"/>
+
+<circle class="part" cx="240" cy="90" r="10"
+data-num="3"/>
+
+<circle class="part" cx="160" cy="350" r="30"
+data-num="1"/>
+
+<circle class="part" cx="240" cy="350" r="30"
+data-num="1"/>
+
+<text x="190" y="95">1</text>
+<text x="125" y="65">2</text>
+<text x="265" y="65">2</text>
+<text x="195" y="250">4</text>
+<text x="155" y="95">3</text>
+<text x="235" y="95">3</text>
+<text x="155" y="355">1</text>
+<text x="235" y="355">1</text>
+
+</svg>
+
+<div class="progress">
+<div class="bar" id="bar"></div>
+</div>
+
+<p id="percent">0%</p>
+
+</div>
+
+<div id="ending">
+
+<h1>🎉 Happy Birthday Liya 🎉</h1>
+
+<img src="liya.jpg">
+
+<div class="message">
+
+<p>
+Selamat ulang tahun, Liya 🩵
+</p>
+
+<p>
+thank you for coming into my life
+</p>
+
+<p>
+thank you for sticking with me
+through every distance that separates us.
+</p>
+
+<p>
+i'm so lucky to have you liya
+</p>
+
+<p>
+I love you 🤍
+</p>
+
+<p>
+- Dion
+</p>
+
+</div>
+
+</div>
+
+</div>
+
+<script>
+
+let currentColor=1;
+let done=0;
+const total=8;
+
+const colors={
+1:"#9ed8ff",
+2:"#5daeff",
+3:"#ffffff",
+4:"#f1e2c8"
+};
+
+function chooseColor(num,el){
+
+currentColor=num;
+
+document
+.querySelectorAll(".color")
+.forEach(x=>x.classList.remove("selected"));
+
+el.classList.add("selected");
+
+}
+
+document
+.querySelectorAll(".part")
+.forEach(part=>{
+
+part.addEventListener("click",()=>{
+
+let need=
+parseInt(part.dataset.num);
+
+if(part.dataset.done) return;
+
+if(currentColor===need){
+
+part.style.fill=
+colors[currentColor];
+
+part.dataset.done=true;
+
+done++;
+
+let percent=
+Math.floor(done/total*100);
+
+document
+.getElementById("bar")
+.style.width=
+percent+"%";
+
+document
+.getElementById("percent")
+.innerText=
+percent+"%";
+
+if(done===total){
+
+finishGame();
+
+}
+
+}else{
+
+alert("Oops! Pilih warna yang sesuai nomornya 🩵");
+
+}
+
+});
+
+});
+
+function finishGame(){
+
+setTimeout(()=>{
+
+document
+.getElementById("game")
+.style.display="none";
+
+document
+.getElementById("ending")
+.style.display="block";
+
+confetti();
+
+},500);
+
+}
+
+function confetti(){
+
+for(let i=0;i<100;i++){
+
+let c=document.createElement("div");
+
+c.innerHTML=["🩵","✨","🎉","🤍","🧸"]
+[Math.floor(Math.random()*5)];
+
+c.style.position="fixed";
+c.style.left=Math.random()*100+"vw";
+c.style.top="-50px";
+c.style.fontSize=
+(20+Math.random()*20)+"px";
+
+c.style.transition="5s linear";
+
+document.body.appendChild(c);
+
+setTimeout(()=>{
+
+c.style.transform=
+"translateY(120vh)";
+
+},10);
+
+}
+
+}
+
+</script>
+
+</body>
+</html>
